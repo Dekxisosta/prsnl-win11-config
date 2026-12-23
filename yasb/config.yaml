@@ -29,26 +29,30 @@ bars:
         stretch: false
     padding:
       top: 4
-      left: 56
+      left: 64
       bottom: 4
-      right: 2
+      right: 6
     widgets:
       left:
         [
           "home",
           "clock",
           "volume",
-          "glazewm_workspaces",
+          # Add these back if you install GlazeWM:
+          # "glazewm_workspaces", "glazewm_tiling_direction", "glazewm_binding_mode",
           "active_window"
         ]
-      center: ["media"]
+      center: ["media_lite"]
       right:
         [
           "hardware-grouper",
-          "glazewm_tiling_direction",
-          "glazewm_binding_mode",
+          "todo",
+          "notes",
+          "pomodoro",
           "quick_launch",
           "wallpapers",
+          "microphone",
+          "dnd",
           "notifications",
           "power_menu"
         ]
@@ -80,7 +84,7 @@ widgets:
   clock:
     type: "yasb.clock.ClockWidget"
     options:
-      label: "<span>\uf017</span>{%a. %B %d, %H:%M %p}"
+      label: "<span>\uf017</span>{%a, %d %b   %I:%M %p}"
       tooltip: false
       timezones: []
       calendar:
@@ -120,7 +124,7 @@ widgets:
     type: "glazewm.workspaces.GlazewmWorkspacesWidget"
     options:
       offline_label: "GlazeWM"
-      hide_if_offline: false
+      hide_if_offline: true
       enable_scroll_switching: true
   active_window:
     type: "yasb.active_window.ActiveWindowWidget"
@@ -136,49 +140,30 @@ widgets:
         on_left: "do_nothing"
         on_middle: "do_nothing"
         on_right: "do_nothing"
-  media:
-    type: "yasb.media.MediaWidget"
+  media_lite:
+    type: "yasb.media_lite.MediaWidget"
     options:
-      label: "\uf001  {title}  \uee83"
-      label_alt: "\uf001  {artist} {s} {title}  \uee83"
-      separator: "-"
-      hide_empty: true
-      controls_hide: true
       show_thumbnail: true
-      thumbnail_alpha: 100
-      thumbnail_padding: 0
-      thumbnail_corner_radius: 0
-      max_field_size:
-        label: 32
-        label_alt: 32
-      scrolling_label:
-        enabled: false
-        update_interval_ms: 60
-        style: "left"
-        separator: "      "
-        always_scroll: false
+      show_title: true
+      show_artist: true
+      image_size: 30
+      thumbnail_corner_radius: 15
+      max_label_size: 32
+      tooltip: false
       media_menu:
         blur: false
+        artwork_background: true
+        artwork_blur_radius: 28
+        artwork_dim: 0.65
         round_corners: true
         alignment: "center"
         direction: "down"
-        thumbnail_corner_radius: 8
-        thumbnail_size: 180
-        max_title_size: 100
-        max_artist_size: 100
-        show_source: true
-      media_menu_icons:
-        play: "\uf04b"
-        pause: "\uf04c"
-        prev_track: "\uf048"
-        next_track: "\uf051"
-      progress_bar:
-        enabled: true
-        alignment: bottom
+        image_size: 220
+        thumbnail_corner_radius: 18
       callbacks:
         on_left: "toggle_media_menu"
-        on_middle: "do_nothing"
-        on_right: "toggle_label"
+        on_middle: "open_media_source"
+        on_right: "toggle_play_pause"
   hardware-grouper:
     type: "yasb.grouper.GrouperWidget"
     options:
@@ -196,7 +181,7 @@ widgets:
   cpu:
     type: "yasb.cpu.CpuWidget"
     options:
-      label: "<span>\uf4bc</span>CPU: {info[percent][total]}%"
+      label: "<span>\uf4bc</span>CPU {info[percent][total]}%"
       label_alt: "<span>\uf4bc</span> {info[percent][total]}%"
       update_interval: 15000
       hide_decimal: true
@@ -207,7 +192,7 @@ widgets:
   memory:
     type: "yasb.memory.MemoryWidget"
     options:
-      label: "<span>\uefc5</span>RAM: {virtual_mem_percent}%"
+      label: "<span>\uefc5</span>RAM {virtual_mem_percent}%"
       label_alt: "<span>\uefc5</span> {virtual_mem_percent}%"
       update_interval: 15000
       hide_decimal: true
@@ -218,7 +203,7 @@ widgets:
   gpu:
     type: "yasb.gpu.GpuWidget"
     options:
-      label: "<span>\uf2db</span>GPU: {info[utilization]}%"
+      label: "<span>\uf2db</span>GPU {info[utilization]}%"
       label_alt: "<span>\uf2db</span> {info[utilization]}%"
       update_interval: 15000
       hide_decimal: true
@@ -313,7 +298,15 @@ widgets:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
       label: "<span>\uf03e</span>"
-      image_path: "C:\\Wallpapers" 
+      # Put your pictures in this folder. Add more folders as extra lines.
+      image_path:
+        - "C:\\Users\\nelxe\\Pictures\\Wallpapers"
+      # Set to true to change it by itself every update_interval seconds
+      change_automatically: false
+      update_interval: 1800
+      engine:
+        enabled: true
+        animation: "circle"
       tooltip: false
       gallery:
         image_width: 480
@@ -322,7 +315,7 @@ widgets:
       callbacks:
         on_left: "toggle_gallery"
         on_middle: "do_nothing"
-        on_right: "do_nothing"
+        on_right: "change_wallpaper"
   notifications:
     type: "yasb.notifications.NotificationsWidget"
     options:
@@ -355,3 +348,73 @@ widgets:
         sleep: ["\udb82\udd04", "Sleep"]
         lock: ["\uf023", "Lock"]
         cancel: ["\udb81\udf3a", "Cancel"]
+  todo:
+    type: "yasb.todo.TodoWidget"
+    options:
+      label: "<span>\uf0ae</span>{count}"
+      label_alt: "<span>\uf0ae</span>{completed}/{total}"
+      menu:
+        blur: false
+        round_corners: true
+        alignment: "right"
+        direction: "down"
+  notes:
+    type: "yasb.notes.NotesWidget"
+    options:
+      label: "<span>\uf249</span>{count}"
+      label_alt: "<span>\uf249</span>{count} notes"
+      menu:
+        blur: false
+        round_corners: true
+        alignment: "right"
+        direction: "down"
+  pomodoro:
+    type: "yasb.pomodoro.PomodoroWidget"
+    options:
+      label: "<span>{icon}</span>{remaining}"
+      label_alt: "<span>{icon}</span>{session}/{total_sessions}"
+      work_duration: 25
+      break_duration: 5
+      long_break_duration: 15
+      long_break_interval: 4
+      session_target: 4
+      menu:
+        blur: false
+        round_corners: true
+        alignment: "right"
+        direction: "down"
+        circle_background_color: "#4a3b42"
+        circle_work_progress_color: "#fffaf6"
+        circle_break_progress_color: "#c9a254"
+      callbacks:
+        on_left: "toggle_menu"
+        on_middle: "reset_timer"
+        on_right: "toggle_label"
+  microphone:
+    type: "yasb.microphone.MicrophoneWidget"
+    options:
+      label: "<span>{icon}</span>"
+      label_alt: "<span>{icon}</span>{level}"
+      tooltip: false
+      mic_menu:
+        blur: false
+        round_corners: true
+        alignment: "right"
+        direction: "down"
+      callbacks:
+        on_left: "toggle_mute"
+        on_middle: "toggle_label"
+        on_right: "toggle_mic_menu"
+  dnd:
+    type: "yasb.dnd.DndWidget"
+    options:
+      label: "<span>{icon}</span>"
+      label_alt: "<span>{icon}</span>{status}"
+      tooltip: false
+      icons:
+        disabled: "\uf186"
+        priority: "\uf1f6"
+        alarms: "\uf1f6"
+      callbacks:
+        on_left: "toggle_status"
+        on_right: "do_nothing"
