@@ -11,6 +11,7 @@
 | Windows 11 Notification Center Styler | Matter |
 | Windows 11 Start Menu Styler | DownAero |
 | Windows 11 Taskbar Styler | OversimplifiedAndAccentuated |
+| Vertical Taskbar | Taskbar Width: 64 |
 
 ## Setup
 
@@ -18,6 +19,7 @@
 2. Open Windhawk and go to **Explore**.
 3. Search for each mod above and click **Install**.
 4. Open each mod's **Settings**, choose the theme or setting listed in the table, and click **Save settings**.
+5. For Windows 11 Taskbar Styler, copy and paste the sakura-taskbar-settings.json
 
 Changes apply right away. If something looks off, restart Explorer:
 
