@@ -15,8 +15,6 @@ Built to make setting up a fresh Windows installation faster, reproducible, and 
 
 ![Sample Screenshot With No Apps](/screenshots/no-apps.png)
 
-![Sample Screenshot With Apps](/screenshots/with-apps.png)
-
 > [!IMPORTANT]
 > **The PowerShell installation and migration scripts may be unstable.**
 >
@@ -39,6 +37,8 @@ Built to make setting up a fresh Windows installation faster, reproducible, and 
 
 - [2026-09-09 | Miku Blue Ocean Wallpaper - Alphacoders](https://wall.alphacoders.com/big.php?i=731812)
 - [2026-10-23 | Rosuuri Serenity Showcase - Instagram](https://www.instagram.com/p/Daf9NJMjcDM/?img_index=4)
+- [2026-12-23 | Hatsune Miku’s Midnight Reading  - Alphacoders](https://wall.alphacoders.com/big.php?i=1416275)
+
 
 ## Structure
 
